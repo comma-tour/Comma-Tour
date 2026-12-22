@@ -85,10 +85,16 @@ def _parse_region_from_address(
         return None, None
 
     sido = parts[0]
+    if sido == "부산":
+        sido = "부산광역시"
+        
     sigungu = None
 
     if len(parts) >= 2 and parts[1].endswith(("시", "군", "구")):
         sigungu = parts[1]
+
+    if sigungu == "해운대구광역시":
+        sigungu = "해운대구"
 
     return sido, sigungu
 
