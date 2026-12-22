@@ -51,6 +51,9 @@ source .venv/bin/activate
 pip install --upgrade pip   # Windows : python -m pip install --upgrade pip
 pip install -r requirements.txt
 
+# 코스 PDF 지도 렌더링용 Chromium 설치 (최초 1회, Playwright 버전이 바뀌면 다시 실행)
+python -m playwright install chromium
+
 # Windows
 copy .env.example .env
 # macOS/Linux

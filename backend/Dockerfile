@@ -27,6 +27,9 @@ RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements.txt \
        --extra-index-url https://download.pytorch.org/whl/cpu
 
+ENV HF_HOME=/app/hf
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('jhgan/ko-sroberta-multitask')"
+
 # ---------------------------------------------------------------------------
 # 1-1) PDF 지도 렌더링용 Chromium (Playwright)
 #    course_map_render_service.py가 헤드리스 브라우저로 프론트엔드와 동일한
